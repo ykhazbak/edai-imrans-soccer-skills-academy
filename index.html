@@ -1,0 +1,634 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Imran's Soccer Skills - Elite Training Academy</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, rgba(0, 32, 96, 0.9), rgba(255, 215, 0, 0.1)), 
+                        url('https://images.unsplash.com/photo-1574629810360-7efbbe195018?q=80&w=1920&auto=format&fit=crop') center/cover fixed;
+            color: white;
+            overflow-x: hidden;
+            height: 100vh;
+            position: relative;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 20px;
+            height: 100vh;
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            grid-template-rows: auto 1fr 1fr;
+            gap: 20px;
+        }
+
+        .hero-section {
+            grid-column: 1 / -1;
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.95), rgba(255, 215, 0, 0.9));
+            border-radius: 20px;
+            padding: 30px;
+            text-align: center;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .hero-section h1 {
+            color: #002060;
+            font-size: 2.8rem;
+            font-weight: 700;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        .hero-section .subtitle {
+            color: #4a5568;
+            font-size: 1.3rem;
+            font-weight: 500;
+            margin-bottom: 20px;
+        }
+
+        .hero-badges {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .badge {
+            background: linear-gradient(135deg, #002060, #0040a0);
+            color: white;
+            padding: 8px 16px;
+            border-radius: 25px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            box-shadow: 0 4px 15px rgba(0, 32, 96, 0.3);
+        }
+
+        .stats-grid {
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.15), rgba(255, 215, 0, 0.1));
+            border-radius: 20px;
+            padding: 25px;
+            backdrop-filter: blur(15px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+        }
+
+        .stats-grid h3 {
+            color: #FFD700;
+            font-size: 1.4rem;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .stat-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+            padding: 10px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            transition: all 0.3s ease;
+        }
+
+        .stat-item:hover {
+            background: rgba(255, 215, 0, 0.2);
+            transform: translateX(5px);
+        }
+
+        .stat-value {
+            font-weight: 700;
+            font-size: 1.1rem;
+            color: #FFD700;
+        }
+
+        .techniques-section {
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.15), rgba(0, 32, 96, 0.1));
+            border-radius: 20px;
+            padding: 25px;
+            backdrop-filter: blur(15px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+        }
+
+        .technique-item {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 12px;
+            padding: 15px;
+            margin-bottom: 12px;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .technique-item:hover {
+            background: rgba(255, 215, 0, 0.2);
+            transform: scale(1.02);
+        }
+
+        .technique-title {
+            font-weight: 600;
+            color: #FFD700;
+            margin-bottom: 5px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .technique-desc {
+            font-size: 0.9rem;
+            color: rgba(255, 255, 255, 0.8);
+        }
+
+        .training-modules {
+            background: linear-gradient(135deg, rgba(255, 215, 0, 0.15), rgba(255, 255, 255, 0.1));
+            border-radius: 20px;
+            padding: 25px;
+            backdrop-filter: blur(15px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+        }
+
+        .module {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 12px;
+            padding: 18px;
+            margin-bottom: 15px;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .module::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+            transition: left 0.6s ease;
+        }
+
+        .module:hover::before {
+            left: 100%;
+        }
+
+        .module:hover {
+            background: rgba(255, 215, 0, 0.2);
+            transform: translateY(-3px);
+        }
+
+        .module-header {
+            display: flex;
+            justify-content: between;
+            align-items: center;
+            margin-bottom: 8px;
+        }
+
+        .module-title {
+            font-weight: 600;
+            color: #FFD700;
+            font-size: 1.1rem;
+        }
+
+        .module-duration {
+            background: rgba(0, 32, 96, 0.8);
+            color: white;
+            padding: 4px 8px;
+            border-radius: 15px;
+            font-size: 0.8rem;
+            margin-left: auto;
+        }
+
+        .progress-tracker {
+            background: linear-gradient(135deg, rgba(0, 32, 96, 0.15), rgba(255, 215, 0, 0.1));
+            border-radius: 20px;
+            padding: 25px;
+            backdrop-filter: blur(15px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+        }
+
+        .progress-item {
+            margin-bottom: 20px;
+        }
+
+        .progress-label {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 8px;
+            font-weight: 500;
+        }
+
+        .progress-bar {
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 10px;
+            height: 8px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #FFD700, #FFA500);
+            border-radius: 10px;
+            transition: width 2s ease;
+            animation: fillProgress 2s ease-out;
+        }
+
+        @keyframes fillProgress {
+            from { width: 0%; }
+        }
+
+        .quick-tips {
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.15), rgba(255, 215, 0, 0.15));
+            border-radius: 20px;
+            padding: 25px;
+            backdrop-filter: blur(15px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+        }
+
+        .tip {
+            background: rgba(255, 255, 255, 0.1);
+            border-left: 4px solid #FFD700;
+            padding: 12px;
+            margin-bottom: 12px;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+        }
+
+        .tip:hover {
+            background: rgba(255, 215, 0, 0.2);
+            transform: translateX(5px);
+        }
+
+        .tip-icon {
+            color: #FFD700;
+            margin-right: 8px;
+        }
+
+        .floating-elements {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        .floating-ball {
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            background: radial-gradient(circle, #FFD700, #FFA500);
+            border-radius: 50%;
+            animation: float 6s ease-in-out infinite;
+        }
+
+        .floating-ball:nth-child(1) { top: 10%; left: 10%; animation-delay: 0s; }
+        .floating-ball:nth-child(2) { top: 20%; right: 15%; animation-delay: 1s; }
+        .floating-ball:nth-child(3) { bottom: 20%; left: 20%; animation-delay: 2s; }
+        .floating-ball:nth-child(4) { bottom: 30%; right: 10%; animation-delay: 3s; }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-20px) rotate(180deg); }
+        }
+
+        footer {
+            position: fixed;
+            bottom: 10px;
+            right: 20px;
+            background: rgba(0, 0, 0, 0.5);
+            color: rgba(255, 255, 255, 0.7);
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            backdrop-filter: blur(10px);
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                grid-template-columns: 1fr;
+                grid-template-rows: auto repeat(5, 1fr);
+                padding: 15px;
+                gap: 15px;
+            }
+
+            .hero-section {
+                padding: 20px;
+            }
+
+            .hero-section h1 {
+                font-size: 2rem;
+            }
+
+            .hero-section .subtitle {
+                font-size: 1.1rem;
+            }
+
+            .badge {
+                font-size: 0.8rem;
+                padding: 6px 12px;
+            }
+
+            .stats-grid, .techniques-section, .training-modules, 
+            .progress-tracker, .quick-tips {
+                padding: 20px;
+            }
+
+            footer {
+                position: static;
+                text-align: center;
+                margin-top: 20px;
+            }
+        }
+
+        .glow-effect {
+            animation: glow 2s ease-in-out infinite alternate;
+        }
+
+        @keyframes glow {
+            from {
+                box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+            }
+            to {
+                box-shadow: 0 15px 35px rgba(255, 215, 0, 0.3);
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="floating-elements">
+        <div class="floating-ball"></div>
+        <div class="floating-ball"></div>
+        <div class="floating-ball"></div>
+        <div class="floating-ball"></div>
+    </div>
+
+    <div class="container">
+        <div class="hero-section glow-effect">
+            <h1><i class="fas fa-futbol"></i> Imran's Soccer Skills Academy</h1>
+            <p class="subtitle">Elite Training Inspired by Fede Valverde's Mastery</p>
+            <div class="hero-badges">
+                <span class="badge"><i class="fas fa-trophy"></i> Professional Techniques</span>
+                <span class="badge"><i class="fas fa-bolt"></i> Speed & Agility</span>
+                <span class="badge"><i class="fas fa-brain"></i> Tactical Intelligence</span>
+                <span class="badge"><i class="fas fa-target"></i> Precision Training</span>
+            </div>
+        </div>
+
+        <div class="stats-grid">
+            <h3><i class="fas fa-chart-line"></i> Performance Stats</h3>
+            <div class="stat-item">
+                <span><i class="fas fa-running"></i> Sprint Speed</span>
+                <span class="stat-value">32.1 km/h</span>
+            </div>
+            <div class="stat-item">
+                <span><i class="fas fa-crosshairs"></i> Pass Accuracy</span>
+                <span class="stat-value">94.2%</span>
+            </div>
+            <div class="stat-item">
+                <span><i class="fas fa-futbol"></i> Ball Control</span>
+                <span class="stat-value">96.8%</span>
+            </div>
+            <div class="stat-item">
+                <span><i class="fas fa-stopwatch"></i> First Touch</span>
+                <span class="stat-value">0.23s</span>
+            </div>
+            <div class="stat-item">
+                <span><i class="fas fa-heart"></i> Fitness Level</span>
+                <span class="stat-value">Elite</span>
+            </div>
+        </div>
+
+        <div class="techniques-section">
+            <h3><i class="fas fa-magic"></i> Valverde Techniques</h3>
+            <div class="technique-item">
+                <div class="technique-title">
+                    <i class="fas fa-exchange-alt"></i> Box-to-Box Mastery
+                </div>
+                <div class="technique-desc">Perfect balance between defensive and attacking play</div>
+            </div>
+            <div class="technique-item">
+                <div class="technique-title">
+                    <i class="fas fa-rocket"></i> Power Shooting
+                </div>
+                <div class="technique-desc">Generate explosive power with perfect technique</div>
+            </div>
+            <div class="technique-item">
+                <div class="technique-title">
+                    <i class="fas fa-arrows-alt"></i> Dynamic Movement
+                </div>
+                <div class="technique-desc">Master the art of finding space in tight areas</div>
+            </div>
+            <div class="technique-item">
+                <div class="technique-title">
+                    <i class="fas fa-eye"></i> Vision & Awareness
+                </div>
+                <div class="technique-desc">Read the game like a true professional</div>
+            </div>
+        </div>
+
+        <div class="training-modules">
+            <h3><i class="fas fa-dumbbell"></i> Training Modules</h3>
+            <div class="module">
+                <div class="module-header">
+                    <div class="module-title"><i class="fas fa-play-circle"></i> Ball Mastery Basics</div>
+                    <div class="module-duration">45 min</div>
+                </div>
+                <div class="technique-desc">Foundation skills for perfect ball control</div>
+            </div>
+            <div class="module">
+                <div class="module-header">
+                    <div class="module-title"><i class="fas fa-tachometer-alt"></i> Speed & Agility</div>
+                    <div class="module-duration">60 min</div>
+                </div>
+                <div class="technique-desc">Explosive acceleration and directional changes</div>
+            </div>
+            <div class="module">
+                <div class="module-header">
+                    <div class="module-title"><i class="fas fa-chess"></i> Tactical Positioning</div>
+                    <div class="module-duration">90 min</div>
+                </div>
+                <div class="technique-desc">Strategic movement and game intelligence</div>
+            </div>
+            <div class="module">
+                <div class="module-header">
+                    <div class="module-title"><i class="fas fa-fire"></i> Elite Finishing</div>
+                    <div class="module-duration">75 min</div>
+                </div>
+                <div class="technique-desc">Clinical finishing under pressure</div>
+            </div>
+        </div>
+
+        <div class="progress-tracker">
+            <h3><i class="fas fa-trophy"></i> Progress Tracker</h3>
+            <div class="progress-item">
+                <div class="progress-label">
+                    <span><i class="fas fa-futbol"></i> Ball Control</span>
+                    <span>92%</span>
+                </div>
+                <div class="progress-bar">
+                    <div class="progress-fill" style="width: 92%"></div>
+                </div>
+            </div>
+            <div class="progress-item">
+                <div class="progress-label">
+                    <span><i class="fas fa-running"></i> Speed Training</span>
+                    <span>87%</span>
+                </div>
+                <div class="progress-bar">
+                    <div class="progress-fill" style="width: 87%"></div>
+                </div>
+            </div>
+            <div class="progress-item">
+                <div class="progress-label">
+                    <span><i class="fas fa-crosshairs"></i> Shooting Accuracy</span>
+                    <span>78%</span>
+                </div>
+                <div class="progress-bar">
+                    <div class="progress-fill" style="width: 78%"></div>
+                </div>
+            </div>
+            <div class="progress-item">
+                <div class="progress-label">
+                    <span><i class="fas fa-brain"></i> Tactical Awareness</span>
+                    <span>84%</span>
+                </div>
+                <div class="progress-bar">
+                    <div class="progress-fill" style="width: 84%"></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="quick-tips">
+            <h3><i class="fas fa-lightbulb"></i> Pro Tips</h3>
+            <div class="tip">
+                <i class="fas fa-star tip-icon"></i>
+                <strong>First Touch:</strong> Always receive the ball with your body positioned for the next action
+            </div>
+            <div class="tip">
+                <i class="fas fa-eye tip-icon"></i>
+                <strong>Vision:</strong> Scan the field before receiving the ball - know your options
+            </div>
+            <div class="tip">
+                <i class="fas fa-heart tip-icon"></i>
+                <strong>Fitness:</strong> Elite players train their body and mind equally
+            </div>
+            <div class="tip">
+                <i class="fas fa-clock tip-icon"></i>
+                <strong>Timing:</strong> Perfect timing beats raw speed every time
+            </div>
+            <div class="tip">
+                <i class="fas fa-shield-alt tip-icon"></i>
+                <strong>Defense:</strong> Great attackers understand defensive positioning
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        Built with EdAIBuilder • 2024
+    </footer>
+
+    <script>
+        // Smooth animations on load
+        document.addEventListener('DOMContentLoaded', function() {
+            // Animate progress bars
+            const progressBars = document.querySelectorAll('.progress-fill');
+            progressBars.forEach((bar, index) => {
+                setTimeout(() => {
+                    bar.style.width = bar.style.width;
+                }, index * 200);
+            });
+
+            // Add interactive hover effects
+            const modules = document.querySelectorAll('.module');
+            modules.forEach(module => {
+                module.addEventListener('click', function() {
+                    this.style.transform = 'scale(0.98)';
+                    setTimeout(() => {
+                        this.style.transform = 'translateY(-3px)';
+                    }, 100);
+                });
+            });
+
+            // Technique items interaction
+            const techniqueItems = document.querySelectorAll('.technique-item');
+            techniqueItems.forEach(item => {
+                item.addEventListener('click', function() {
+                    // Create a ripple effect
+                    this.style.background = 'rgba(255, 215, 0, 0.4)';
+                    setTimeout(() => {
+                        this.style.background = 'rgba(255, 255, 255, 0.1)';
+                    }, 300);
+                });
+            });
+
+            // Stats animation on hover
+            const statItems = document.querySelectorAll('.stat-item');
+            statItems.forEach(item => {
+                item.addEventListener('mouseenter', function() {
+                    const value = this.querySelector('.stat-value');
+                    value.style.transform = 'scale(1.1)';
+                    value.style.color = '#00FF00';
+                });
+                
+                item.addEventListener('mouseleave', function() {
+                    const value = this.querySelector('.stat-value');
+                    value.style.transform = 'scale(1)';
+                    value.style.color = '#FFD700';
+                });
+            });
+
+            // Tips interaction
+            const tips = document.querySelectorAll('.tip');
+            tips.forEach(tip => {
+                tip.addEventListener('click', function() {
+                    this.style.background = 'rgba(255, 215, 0, 0.3)';
+                    this.style.borderLeft = '4px solid #00FF00';
+                    setTimeout(() => {
+                        this.style.background = 'rgba(255, 255, 255, 0.1)';
+                        this.style.borderLeft = '4px solid #FFD700';
+                    }, 1000);
+                });
+            });
+
+            // Dynamic background effect
+            let mouseX = 0, mouseY = 0;
+            document.addEventListener('mousemove', function(e) {
+                mouseX = e.clientX;
+                mouseY = e.clientY;
+                
+                // Update floating balls position slightly
+                const balls = document.querySelectorAll('.floating-ball');
+                balls.forEach((ball, index) => {
+                    const factor = (index + 1) * 0.001;
+                    const translateX = (mouseX - window.innerWidth / 2) * factor;
+                    const translateY = (mouseY - window.innerHeight / 2) * factor;
+                    ball.style.transform = `translate(${translateX}px, ${translateY}px)`;
+                });
+            });
+        });
+    </script>
+</body>
+</html>
